@@ -783,6 +783,10 @@ function renderModal(root){
 }
 
 load();
+if(!S.bag.length){
+  for(let i=0;i<3;i++){addMon(1);S.pt.push(S.bag.at(i).uid);}
+  save();
+}
 ST.cd=getWaitSec();
 render();
 setInterval(()=>{
@@ -800,7 +804,8 @@ setInterval(()=>{
     const ai=AIS.at(Math.floor(Math.random()*AIS.length));
     pushAiChat(ai,AI_TALKS.at(Math.floor(Math.random()*AI_TALKS.length)));
   }
-  if(!ST.modal&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA")render();
+  const activeTag=document.activeElement?document.activeElement.tagName:"";
+  if(!ST.modal&&S.tab!=="a"&&activeTag!=="INPUT"&&activeTag!=="TEXTAREA")render();
 },200);
 </script>
 </body>
