@@ -5,44 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>関数電卓＆学習タイマー</title>
 <style>
-:root{--bg:#f4efe6;--card:#fffdf9;--bdr:#dcd2c0;--txt:#3a3226;--sub:#7a6f5d;--acc:#b8860b;--acc2:#d97706;--btn:#ede4d3;--btn2:#e0d3bc;--red:#c0392b;--grn:#2e7d32;--blu:#1d4ed8}
+:root{--bg:#f5ede0;--card:#fffcf7;--bdr:#c8a986;--txt:#4a2e16;--sub:#8a6d50;--acc:#f5a623;--acc2:#e08e0b;--btn:#f3e5d0;--btn2:#e5d0b3;--red:#c0392b;--grn:#2e7d32;--blu:#1d4ed8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
-body{background:var(--bg);color:var(--txt);font-size:13px;line-height:1.4;overflow-x:hidden;padding-bottom:64px}
-button,input,select,textarea{font-size:13px;color:var(--txt);border:1px solid var(--bdr);border-radius:6px;background:var(--card);padding:6px 8px}
-button{background:var(--btn);font-weight:700;cursor:pointer;active:transform:scale(0.98)}
-button:active{background:var(--btn2)}
-.p-btn{background:var(--acc);color:#fff;border-color:#9a6f08}
-.r-btn{background:var(--red);color:#fff;border-color:#962d22}
-.g-btn{background:var(--grn);color:#fff;border-color:#1e5622}
-.b-btn{background:var(--blu);color:#fff;border-color:#15389c}
-.sm{padding:3px 6px;font-size:11px}
-.hdr{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:2px solid var(--bdr);padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
-.res-bar{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700}
-.badge{background:var(--btn);padding:2px 6px;border-radius:4px;border:1px solid var(--bdr)}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:10px;margin:8px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+body{background:var(--bg);color:var(--txt);font-size:13px;line-height:1.4;overflow-x:hidden;padding-bottom:66px}
+button,input,select,textarea{font-size:13px;color:var(--txt);border:1.5px solid var(--bdr);border-radius:8px;background:var(--card);padding:6px 8px}
+button{background:var(--btn);font-weight:700;cursor:pointer}
+button:active{background:var(--btn2);transform:scale(0.98)}
+.p-btn,.eta-btn{background:var(--acc);color:#2b1908;border:1.5px solid #3a2310;font-weight:800;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.p-btn:active,.eta-btn:active{background:var(--acc2)}
+.r-btn{background:var(--red);color:#fff;border-color:#7a1c12}
+.g-btn{background:var(--grn);color:#fff;border-color:#1b4d1e}
+.b-btn{background:var(--blu);color:#fff;border-color:#12328a}
+.sm{padding:4px 8px;font-size:11px}
+.hdr{position:sticky;top:0;z-index:50;background:#3a2310;color:#fff8ee;border-bottom:2px solid #241407;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+.res-bar{display:flex;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:700}
+.badge{background:#54351b;color:#fff8ee;padding:2px 6px;border-radius:5px;border:1px solid #7d532d}
+.card{background:var(--card);border:1.5px solid var(--bdr);border-radius:10px;padding:10px;margin:8px;box-shadow:0 1px 2px rgba(74,46,22,.06)}
 .row{display:flex;gap:6px;align-items:center}
 .col{display:flex;flex-direction:column;gap:6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);border-top:2px solid var(--bdr);display:grid;grid-template-columns:repeat(6,1fr);padding:4px 2px}
-.nav button{border:none;background:transparent;font-size:10px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub)}
-.nav button.act{color:var(--acc);font-weight:800;background:var(--bg);border-radius:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#3a2310;border-top:2px solid #241407;display:grid;grid-template-columns:repeat(6,1fr);padding:4px 2px}
+.nav button{border:none;background:transparent;font-size:10px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#cbb396}
+.nav button.act{color:#ffca57;font-weight:800;background:#54351b;border-radius:6px}
 .calc-disp{background:#e8ece6;border:2px solid #b8c2b4;border-radius:6px;padding:8px;text-align:right;font-family:monospace;margin-bottom:8px}
 .calc-expr{font-size:12px;color:#555;min-height:16px;word-break:break-all}
 .calc-val{font-size:22px;font-weight:700;color:#111;overflow-x:auto}
 .c-key{padding:10px 2px;font-size:14px;background:#fff}
 .c-fn{background:#e6dfd3;font-size:12px}
 .c-op{background:#d9ccb8}
-.c-eq{background:var(--acc);color:#fff}
+.c-eq{background:#b8860b;color:#fff}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
-.modal{background:var(--card);border:2px solid var(--bdr);border-radius:10px;width:100%;max-width:440px;max-height:85vh;overflow-y:auto;padding:12px}
-.r-N{color:#666}.r-R{color:#1d4ed8}.r-SR{color:#7e22ce}.r-UR{color:#d97706}.r-LEG{color:#dc2626;font-weight:800}
-.log-box{background:#f9f6f0;border:1px solid var(--bdr);border-radius:6px;padding:6px;height:130px;overflow-y:auto;font-size:11px;display:flex;flex-direction:column;gap:3px}
-.chat-box{background:#f9f6f0;border:1px solid var(--bdr);border-radius:6px;padding:6px;height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.chat-msg{background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:6px;font-size:12px}
+.modal{background:var(--card);border:2px solid var(--bdr);border-radius:12px;width:100%;max-width:440px;max-height:85vh;overflow-y:auto;padding:12px}
+.r-N{color:#2e7d32;font-weight:700}.r-R{color:#1d4ed8;font-weight:700}.r-SR{color:#7e22ce;font-weight:700}.r-UR{color:#dc2626;font-weight:700}.r-LEG{color:#d97706;font-weight:800}
+.log-box{background:#f9f3e8;border:1px solid var(--bdr);border-radius:6px;padding:6px;height:130px;overflow-y:auto;font-size:11px;display:flex;flex-direction:column;gap:3px}
+.chat-box{background:#f9f3e8;border:1px solid var(--bdr);border-radius:8px;padding:6px;height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.chat-msg{background:#fff;border:1px solid var(--bdr);border-radius:8px;padding:6px;font-size:12px}
 .chat-quote{background:var(--bg);border-left:3px solid var(--acc);padding:3px 6px;font-size:10px;color:var(--sub);margin-bottom:4px}
-.tag{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid var(--bdr);background:var(--bg)}
+.tag{display:inline-block;padding:2px 7px;border-radius:12px;font-size:10px;font-weight:700;border:1px solid var(--bdr);background:#f7efe2;color:var(--txt)}
+.eta-card{background:#fffdf9;border:1.5px solid #c8a986;border-radius:10px;padding:10px;margin:6px 0}
+.eta-top{display:flex;gap:10px;align-items:flex-start}
+.eta-ico{width:54px;flex-shrink:0;text-align:center}
+.eta-box{width:52px;height:52px;border:1.5px solid #c8a986;border-radius:8px;background:#f7efe2;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 3px}
+.eta-seller{font-size:11px;font-weight:700;color:var(--txt);border-bottom:1.5px dotted #b89872;padding-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eta-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;border-top:1px solid #e6d5be;padding-top:8px;margin-top:8px}
+.eta-price{font-size:15px;font-weight:800;color:#3a2310}
+.eta-warn{background:#fff8dc;border:1.5px solid #e6b84c;border-radius:8px;padding:8px;font-size:11px;color:#5c3c16}
+.eta-gold-box{background:#fffbe6;border:1.5px solid #e6c245;border-radius:10px;padding:10px;margin:8px}
+.eta-tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--bdr);border-radius:8px;overflow:hidden;background:#fff}
+.eta-tabs button{border:none;border-right:1px solid #e6d5be;border-bottom:1px solid #e6d5be;border-radius:0;padding:7px 2px;font-size:11px;background:#fff}
+.eta-tabs button.act{background:var(--acc);color:#2b1908;font-weight:800}
+.eta-dash{border:1.5px dashed #c8a986;border-radius:8px;padding:8px;font-size:11px;color:var(--sub);background:#fcf8f2}
 .hide{display:none!important}
 </style>
 </head>
@@ -79,6 +93,8 @@ const R_TYPES=Array.of(
 {k:"exp",n:"経験値",u:"%",vals:Array.of(5,10,25,50,100),pMin:Array.of(800,8e3,6e5,8e6,5e7),pMax:Array.of(2.5e3,2.5e4,1.5e6,1.5e7,6e7)}
 );
 const RARS=Array.of("N","R","SR","UR","LEG");
+const RAR_DOTS=Array.of("🟢","🔵","🟣","🔴","🟡");
+const AREA_ICOS=Array.of("🟢","🌲","🦂","❄️","🐉","👼","👁️");
 
 const AI_NAMES="カイ,レン,ソラ,ハルト,ユウキ,リク,アオイ,ヒナタ,ミナト,イツキ,ヤマト,タケル,コウキ,ショウ,ダイキ,ケント,リュウ,シン,ジン,レオン,ルカ,ノア,シオン,カイト,ハヤト,ユウト,ソウタ,マコト,ツバサ,セイヤ,アキラ,ナオキ,トモヤ,カズヤ,シュン,ケンジ,タクミ,リョウ,ユウタ,コウタ,サクラ,ヒナ,ユイ,メイ,リオ,ミオ,アカリ,コハル,イチカ,ツムギ,エマ,リン,サラ,ミユ,ナナ,モモ,ハナ,カエデ,アヤカ,ミサキ,クロ,シロ,ポチ,タマ,レオ,ゼロ,オメガ,アルファ,ネオ,ゼウス,オーディン,ロキ,トール,アレス,ハデス,ポセイドン,アポロ,ヘルメス,バハムート,リヴァイアサン,イフリート,シヴァ,フェニックス,ドラゴン,ナイト,メイジ,シーフ,ハンター,テイマー,キング,クイーン,ジャック,エース,ジョーカー,マスター,ゴッド,レジェンド,ビギナー,エンジョイ,ガチ勢".split(",");
 const AIS=AI_NAMES.map((name,i)=>{
@@ -90,14 +106,12 @@ const DEF_SAVE=()=>({
   g:1000,dia:300,stone:0,fl:1,maxFl:1,wins:0,capCnt:0,
   pt:Array.of(),bag:Array.of(),rings:Array.of(),eqRing:null,dex:Array.of(),dexLoop:0,
   buffs:{t:0,g:0,e:0},pass:{std:0,prm:0},boostEnd:0,lastLog:"",miracleCt:0,
-  g5Day:"",g5On:0,notes:"英単語:\n1. abandon 捨てる\n2. abstract 抽象的な\n3. abundant 豊富な",
-  logs:Array.of("冒険を開始した！"),chats:Array.of(),mkt:Array.of(),mktT:0,tab:"b"
+  g5Day:"",g5On:0,autoDust:0,notes:"英単語:\n1. abandon 捨てる\n2. abstract 抽象的な\n3. abundant 豊富な",
+  logs:Array.of("冒険を開始した！"),mktLogs:Array.of(),chats:Array.of(),mkt:Array.of(),mktT:0,tab:"b"
 });
 
 let S=DEF_SAVE();
-let ST={stealth:1,cExpr:"",cVal:"0",cAns:0,cHist:"",tMode:"pomo",tSec:1500,tRun:0,cd:60,replyTo:null,modal:null,subTab:"inv",selRings:Array.of()};
-
-function save(){try{localStorage.setItem("eta_calcl_v1",JSON.stringify(S));}catch(e){}}
+let ST={stealth:1,cExpr:"",cVal:"0",cAns:0,cHist:"",tMode:"pomo",tSec:1500,tRun:0,cd:60,replyTo:null,modal:null,selRings:Array.of(),mktTab:"mon",rFilter:-1,rTimeOnly:0,rSort:"priceAsc",mAreaFilter:0,mUnownedOnly:0,mSort:"priceAsc",showMktLog:0,sellRingId:"",mySellType:"mon",mySellId:"",function save(){try{localStorage.setItem("eta_calcl_v1",JSON.stringify(S));}catch(e){}}
 function load(){
   try{
     const d=localStorage.getItem("eta_calcl_v1");
@@ -105,10 +119,11 @@ function load(){
   }catch(e){}
   const today=new Date().toDateString();
   if(S.g5Day!==today){S.g5Day=today;S.g5On=Math.random()<0.03?1:0;}
-  if(!S.mkt.length)genMarket();
+  fillMarket();
   if(!S.chats.length)initChats();
 }
 function addLog(m){S.logs.unshift(m);if(S.logs.length>40)S.logs.pop();}
+function addMktLog(m){S.mktLogs.unshift(m);if(S.mktLogs.length>50)S.mktLogs.pop();}
 function fmt(n){
   if(n>=1e8)return (n/1e8).toFixed(2).replace(/\.00$/,"")+"億";
   if(n>=1e4)return (n/1e4).toFixed(1).replace(/\.0$/,"")+"万";
@@ -243,29 +258,47 @@ function doBattle(){
     else msg+=" ≫"+S.fl+"階へ突破！";
   }
   addLog(msg);
+  processMySales();
 }
-function addMon(mid){
+function processMySales(){
+  const myItems=S.mkt.filter(x=>x.mine);
+  if(!myItems.length)return;
+  myItems.forEach(it=>{
+    const fair=it.type==="ring"?appraiseRing(it.ring):((MONS.at(it.mid-1).area===5?5e6:15000*MONS.at(it.mid-1).area));
+    const ratio=it.price/Math.max(1,fair);
+    const prob=ratio<=1.1?0.25:(ratio<=1.5?0.12:0.03);
+    if(Math.random()<prob){
+      const buyer=AIS.at(Math.floor(Math.random()*AIS.length));
+      S.g+=it.price;
+      S.mkt=S.mkt.filter(x=>x.id!==it.id);
+      const t="【売却成立】"+buyer.name+"が "+it.desc+" を "+fmt(it.price)+"G で購入！";
+      addLog(t);addMktLog(t);
+    }
+  });
+  fillMarket();
+}
+function addMon(mid,lv,mix){
   const uid=Date.now()+Math.random();
-  S.bag.push({uid,mid,lv:1,exp:0,mix:0,lock:0});
+  S.bag.push({uid,mid,lv:lv||1,exp:0,mix:mix||0,lock:0});
   if(!S.dex.includes(mid)){
     S.dex.push(mid);
     if(S.dex.length>=50){S.dex=Array.of();S.dexLoop++;S.dia+=300;addLog("★図鑑50種達成("+S.dexLoop+"周目)！+300💎");}
   }
 }
 function mixMon(baseUid,matUids){
-const b=S.bag.find(x=>x.uid===baseUid);if(!b)return;
-const rs=getRingStats();
-let bonus=0;
-matUids.forEach(uid=>{
-if(uid===baseUid)return;
-const idx=S.bag.findIndex(x=>x.uid===uid&&!x.lock&&!S.pt.includes(x.uid));
-if(idx>=0){
-S.bag.splice(idx,1);b.mix++;
-if(rs.angel>0&&Math.random()<0.1)bonus+=rs.angel;
-}
-});
-b.mix+=bonus;
-if(bonus>0)addLog("天使転生発動！配合値さらに+"+bonus);
+  const b=S.bag.find(x=>x.uid===baseUid);if(!b)return;
+  const rs=getRingStats();
+  let bonus=0;
+  matUids.forEach(uid=>{
+    if(uid===baseUid)return;
+    const idx=S.bag.findIndex(x=>x.uid===uid&&!x.lock&&!S.pt.includes(x.uid));
+    if(idx>=0){
+      S.bag.splice(idx,1);b.mix++;
+      if(rs.angel>0&&Math.random()<0.1)bonus+=rs.angel;
+    }
+  });
+  b.mix+=bonus;
+  if(bonus>0)addLog("天使転生発動！配合値さらに+"+bonus);
 }
 
 function rollRing(wts){
@@ -322,32 +355,38 @@ function appraiseRing(r){
   if(timeTotal>50)sum*=0.65;
   return Math.floor(sum);
 }
-function genMarket(){
-  S.mkt=Array.of();
-  const pool=AIS.slice().sort(()=>Math.random()-0.5).slice(0,12);
-  pool.forEach((ai,i)=>{
-    if(i<5){
-      const mid=1+Math.floor(Math.random()*50);
-      const m=MONS.at(mid-1);
-      const rareNeed=S.dex.length>=47&&!S.dex.includes(mid);
-      const price=rareNeed?(5e6+Math.floor(Math.random()*5e6)):(1e4+Math.floor(Math.random()*9e4));
-      S.mkt.push({id:Date.now()+Math.random(),type:"mon",ai,mid,price,desc:m.name+"(エリア"+m.area+")"});
-    }else if(i<9){
-      const r=rollRing(Array.of(25,25,25,18,7));
-      const extra=Math.floor(Math.random()*4);
-      for(let k=0;k<extra;k++){
-        const tp=R_TYPES.at(Math.floor(Math.random()*R_TYPES.length));
-        r.ops.push({k:tp.k,r:Math.floor(Math.random()*5)});
-      }
-      if(i===5){r.ops=Array.of({k:"time",r:4},{k:"time",r:2});}
-      const val=appraiseRing(r);
-      S.mkt.push({id:Date.now()+Math.random(),type:"ring",ai,ring:r,price:Math.floor(val*(0.9+Math.random()*0.25)),desc:ringTitle(r)});
-    }else{
-      const wantTp=R_TYPES.at(Math.floor(Math.random()*R_TYPES.length));
-      S.mkt.push({id:Date.now()+Math.random(),type:"buy",ai,wantK:wantTp.k,desc:wantTp.n+"系指輪 買取強化(+25%)"});
+function makeOneListing(){
+  const ai=AIS.at(Math.floor(Math.random()*AIS.length));
+  if(Math.random()<0.5){
+    const mid=1+Math.floor(Math.random()*50);
+    const m=MONS.at(mid-1);
+    const rareNeed=S.dex.length>=47&&!S.dex.includes(mid);
+    const lv=1+Math.floor(Math.random()*15);
+    const mix=Math.floor(Math.random()*10);
+    const price=rareNeed?(5e6+Math.floor(Math.random()*5e6)):(1e4+Math.floor(Math.random()*9e4)+mix*2000);
+    return {id:Date.now()+Math.random(),type:"mon",ai,mid,lv,mix,price,desc:m.name};
+  }else{
+    const r=rollRing(Array.of(25,25,25,18,7));
+    const extra=Math.floor(Math.random()*4);
+    for(let k=0;k<extra;k++){
+      const tp=R_TYPES.at(Math.floor(Math.random()*R_TYPES.length));
+      r.ops.push({k:tp.k,r:Math.floor(Math.random()*5)});
     }
-  });
+    if(Math.random()<0.03){r.ops=Array.of({k:"time",r:4},{k:"time",r:2});}
+    const val=appraiseRing(r);
+    return {id:Date.now()+Math.random(),type:"ring",ai,ring:r,price:Math.floor(val*(0.9+Math.random()*0.25)),desc:ringTitle(r)};
+  }
+}
+function fillMarket(){
+  S.mkt=S.mkt.filter(x=>x.type==="mon"||x.type==="ring");
+  while(S.mkt.length<100){
+    S.mkt.push(makeOneListing());
+  }
   S.mktT=Date.now();
+}
+function genMarket(){
+  S.mkt=S.mkt.filter(x=>x.mine);
+  fillMarket();
 }
 
 const AI_TALKS=Array.of(
@@ -363,7 +402,41 @@ function pushAiChat(ai,txt,quote){
   S.chats.push({id:Date.now()+Math.random(),ai,txt,quote:quote||null});
   if(S.chats.length>35)S.chats.shift();
 }
-function sendUserChat(txt){
+function reqDeal(ai){
+  const q=ST.req;
+  const offer=Math.max(0,parseInt(q.price)||0);
+  if(q.type==="ring"){
+    const rar=q.rar===-1?Math.floor(Math.random()*5):q.rar;
+    const cnt=q.opCnt===0?(1+Math.floor(Math.random()*5)):q.opCnt;
+    const ops=new Array();
+    for(let i=0;i<cnt;i++){
+      const selK=q.effs.at(i);
+      const k=(!selK||selK==="rnd")?R_TYPES.at(Math.floor(Math.random()*R_TYPES.length)).k:selK;
+      const rOp=i===0?rar:(q.rar===-1?Math.floor(Math.random()*5):rar);
+      ops.push({k,r:rOp});
+    }
+    const ring={id:Date.now()+Math.random(),ops,lock:0};
+    const baseVal=appraiseRing(ring);
+    if(offer>0&&offer<Math.floor(baseVal*0.85)){
+      return "ごめん、これだと無理だわ　もっと価格あげれたら売れるよ";
+    }
+    const pr=offer>0?offer:Math.floor(baseVal*(0.95+Math.random()*0.2));
+    S.mkt.unshift({id:Date.now()+Math.random(),type:"ring",ai,ring,price:pr,desc:ringTitle(ring)+"(指名出品)"});
+    return "おっ、ちょうど条件に合う "+ringTitle(ring)+" 持ってたよ！市場に "+fmt(pr)+"G で出しといた！";
+  }else{
+    const areaId=q.area===0?(1+Math.floor(Math.random()*5)):q.area;
+    const mid=(areaId-1)*10+1+Math.floor(Math.random()*10);
+    const m=MONS.at(mid-1);
+    const baseVal=(areaId===5||(S.dex.length>=47&&!S.dex.includes(mid)))?5000000:(15000*areaId);
+    if(offer>0&&offer<Math.floor(baseVal*0.85)){
+      return "ごめん、これだと無理だわ　もっと価格あげれたら売れるよ";
+    }
+    const pr=offer>0?offer:Math.floor(baseVal*(0.95+Math.random()*0.2));
+    S.mkt.unshift({id:Date.now()+Math.random(),type:"mon",ai,mid,lv:1,mix:0,price:pr,desc:m.name+"(指名出品)"});
+    return "ちょうど余ってた！今市場に "+m.name+"(エリア"+areaId+" / "+fmt(pr)+"G) で出しといたよ！";
+  }
+}
+function sendUserChat(txt,isReq){
   if(!txt.trim())return;
   const q=ST.replyTo?ST.replyTo.ai.name+": "+ST.replyTo.txt:null;
   const targetAi=ST.replyTo?ST.replyTo.ai:AIS.at(Math.floor(Math.random()*AIS.length));
@@ -371,19 +444,20 @@ function sendUserChat(txt){
   ST.replyTo=null;
   setTimeout(()=>{
     let rep="";
-    if(txt.includes("買って")||txt.includes("買取")){
+    if(isReq){
+      if(targetAi.mood===1||Math.random()<0.3){
+        rep=ST.req.type==="ring"?"ごめん、その条件の指輪は今在庫切れだわ〜！":"申し訳ない、そのエリアのモン今は在庫ないんだよね〜！";
+      }else rep=reqDeal(targetAi);
+    }else if(txt.includes("指輪")&&(txt.includes("売って")||txt.includes("譲って")||txt.includes("欲しい"))){
+      if(targetAi.mood===1||Math.random()<0.4)rep="ごめん、今ちょうど出せる指輪の在庫がなくて…！上のリクエスト機能で条件指定してくれたら探すよ！";
+      else{ST.req={type:"ring",rar:-1,opCnt:0,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd")};rep=reqDeal(targetAi);}
+    }else if(txt.includes("買って")||txt.includes("買取")){
       const refusals=Array.of("ごめん、今は指輪の募集してないんだよね！","さっき同じの買っちゃって枠パンパンだわ…","今はG温存中だからパスで！","もっと上位のOP付いたらまた声かけて！");
       if(targetAi.mood===0||Math.random()<0.45)rep=refusals.at(Math.floor(Math.random()*refusals.length));
-      else rep="お、いいの持ってるね！市場の買取強化枠に出してくれてたら＋25%で買うよ！";
+      else rep="お、いいの持ってるね！市場の買取強化枠から指輪を選んで売ってくれたら＋25%で買うよ！";
     }else if(txt.includes("売って")||txt.includes("譲って")||txt.includes("モン")){
       if(targetAi.mood===1||Math.random()<0.4)rep="申し訳ない、そのモン今は在庫切れだわ〜！";
-      else{
-        const mid=1+Math.floor(Math.random()*50);
-        const m=MONS.at(mid-1);
-        const pr=S.dex.length>=47&&!S.dex.includes(mid)?6000000:50000;
-        S.mkt.unshift({id:Date.now()+Math.random(),type:"mon",ai:targetAi,mid,price:pr,desc:m.name+"(指名出品)"});
-        rep="ちょうど余ってた！今市場に"+m.name+"("+fmt(pr)+"G)で出しといたよ！";
-      }
+      else{ST.req={type:"mon",area:0,rar:-1,opCnt:1,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd")};rep=reqDeal(targetAi);}
     }else if(txt.includes("階")||txt.includes("どこ")){
       rep="今"+fmt(targetAi.fl)+"階あたりを周回中！主さんは"+fmt(S.fl)+"階か、いいペースだね！";
     }else if(txt.includes("爆死")||txt.includes("出ない")||txt.includes("沼")){
@@ -394,230 +468,55 @@ function sendUserChat(txt){
       const casual=Array.of("それな〜！周回しながらチャット見るの楽しいw","今ちょうど融合沼にハマってるところ…","わかる、時間溶けるよねこのゲーム","おっ、お疲れ様！今日もドロップ祈願しとこ！");
       rep=casual.at(Math.floor(Math.random()*casual.length));
     }
-    pushAiChat(targetAi,rep,"あなた: "+txt.slice(0,18));
+    pushAiChat(targetAi,rep,"あなた: "+txt.slice(0,22));
     save();render();
   },400);
 }
-
-function el(tag,cls,txt){
-  const e=document.createElement(tag);
-  if(cls)e.className=cls;
-  if(txt!==undefined)e.textContent=txt;
-  return e;
-}
-function btn(txt,cls,fn){
-  const b=el("button",cls,txt);
-  b.onclick=fn;return b;
-}
-function render(){
-  const root=document.getElementById("root");
-  root.innerHTML="";
-  if(ST.stealth){renderStealth(root);return;}
-
-  const hdr=el("div","hdr");
-  const rb=el("div","res-bar");
-  rb.append(
-    el("span","badge","💰"+fmt(S.g)+"G"),
-    el("span","badge","💎"+fmt(S.dia)),
-    el("span","badge","🔮"+fmt(S.stone)),
-    el("span","badge","🏰"+fmt(S.fl)+"階"+(S.g5On?" [G5倍!]":""))
-  );
-  const emg=btn("非常","r-btn sm",()=>{ST.stealth=1;render();});
-  hdr.append(rb,emg);
-  root.append(hdr);
-
-  if(S.tab==="b")renderBattle(root);
-  else if(S.tab==="m")renderMon(root);
-  else if(S.tab==="r")renderRing(root);
-  else if(S.tab==="s")renderShop(root);
-  else if(S.tab==="a")renderAi(root);
-  else if(S.tab==="k")renderRank(root);
-
-  const nav=el("div","nav");
-  const tabs=Array.of(Array.of("b","⚔️冒険"),Array.of("m","👾育成"),Array.of("r","💍指輪"),Array.of("s","🏪店/賭"),Array.of("a","💬AI市場"),Array.of("k","🏆順位"));
-  tabs.forEach(t=>{
-    const b=btn(t.at(1),S.tab===t.at(0)?"act":"",()=>{S.tab=t.at(0);render();});
-    nav.append(b);
-  });
-  root.append(nav);
-  if(ST.modal)renderModal(root);
-}
-
-function renderStealth(root){
-  const c1=el("div","card");
-  const disp=el("div","calc-disp");
-  disp.append(el("div","calc-expr",ST.cExpr||"DEG"),el("div","calc-val",ST.cVal));
-  c1.append(disp);
-  const keys=Array.of(
-    "sin","cos","tan","log","√",
-    "(",")","^","π","Ran#",
-    "7","8","9","DEL","AC",
-    "4","5","6","×","÷",
-    "1","2","3","+","-",
-    "0",".","%","Ans","="
-  );
-  const g=el("div","");
-  g.style.display="grid";g.style.gridTemplateColumns="repeat(5,1fr)";g.style.gap="4px";
-  keys.forEach(k=>{
-    let cls="c-key";
-    if(Array.of("sin","cos","tan","log","√","(",")","^","π","Ran#","%","Ans").includes(k))cls+=" c-fn";
-    else if(Array.of("×","÷","+","-").includes(k))cls+=" c-op";
-    else if(k==="=")cls+=" c-eq";
-    else if(k==="AC"||k==="DEL")cls+=" r-btn";
-    g.append(btn(k,cls,()=>calcKey(k)));
-  });
-  c1.append(g);
-  root.append(c1);
-
-  const c2=el("div","card col");
-  const mm=String(Math.floor(ST.tSec/60)).padStart(2,"0"),ss=String(ST.tSec%60).padStart(2,"0");
-  const tRow=el("div","row");
-  tRow.style.justifyContent="space-between";
-  tRow.append(el("b","","⏱ 学習タイマー ("+(ST.tMode==="pomo"?"集中25m":ST.tMode==="brk"?"休憩5m":"SW")+")"),el("b","",mm+":"+ss));
-  const bRow=el("div","grid4");
-  bRow.append(
-    btn(ST.tRun?"停止":"開始","p-btn sm",()=>{ST.tRun=ST.tRun?0:1;render();}),
-    btn("25分","sm",()=>{ST.tMode="pomo";ST.tSec=1500;ST.tRun=0;render();}),
-    btn("休憩5分","sm",()=>{ST.tMode="brk";ST.tSec=300;ST.tRun=0;render();}),
-    btn("SW","sm",()=>{ST.tMode="sw";ST.tSec=0;ST.tRun=0;render();})
-  );
-  const memo=el("textarea","");
-  memo.rows=4;memo.value=S.notes;
-  memo.oninput=()=>{S.notes=memo.value;save();};
-  c2.append(tRow,bRow,el("b","","📝 暗記・学習メモ"),memo);
-  root.append(c2);
-}
-
-function renderBattle(root){
-  const area=getArea(S.fl);
-  const wMax=getWaitSec();
-  const c1=el("div","card col");
-  const top=el("div","row");top.style.justifyContent="space-between";
-  top.append(el("b","",area.name+" ("+S.fl+"階)"),el("span","tag","連勝:"+S.wins+(S.wins>=10?" 突破率:"+Math.round((1-Math.pow(0.5,S.wins-9))*100)+"%":"")));
-  const barWrap=el("div","");barWrap.style.background="#e0d3bc";barWrap.style.height="12px";barWrap.style.borderRadius="6px";barWrap.style.overflow="hidden";
-  const bar=el("div","");bar.style.background="var(--acc)";bar.style.height="100%";
-  const pct=Math.min(100,Math.max(0,((wMax-ST.cd)/wMax)*100));
-  bar.style.width=pct+"%";
-  barWrap.append(bar);
-  const stRow=el("div","row");stRow.style.justifyContent="space-between";
-  stRow.append(el("span","","次戦まで: "+ST.cd.toFixed(1)+"秒 / "+wMax+"秒"),btn("即戦闘(10G)","sm",()=>{if(S.g>=10){S.g-=10;ST.cd=0.1;}}));
-  const actRow=el("div","grid3");
-  const boostLeft=Math.max(0,Math.ceil((S.boostEnd-Date.now())/60000));
-  actRow.append(
-    btn(boostLeft>0?"加速中("+boostLeft+"m)":"⚡速度2倍(100💎)","p-btn sm",()=>{
-      if(S.dia>=100){S.dia-=100;S.boostEnd=Math.max(Date.now(),S.boostEnd)+1800000;addLog("30分ブースト発動！");save();render();}
-    }),
-    btn("🪜階層移動","sm",()=>{ST.modal="jump";render();}),
-    btn("📖図鑑("+S.dex.length+"/50・"+S.dexLoop+"周)","sm",()=>{ST.modal="dex";render();})
-  );
-  c1.append(top,barWrap,stRow,actRow);
-  root.append(c1);
-
-  const c2=el("div","card col");
-  c2.append(el("b","","⚔️ 出撃パーティ (最大3体)"));
-  const ptGrid=el("div","grid3");
-  for(let i=0;i<3;i++){
-    const uid=S.pt.at(i);
-    const u=S.bag.find(x=>x.uid===uid);
-    const box=el("div","card");box.style.margin="0";box.style.padding="6px";box.style.textAlign="center";
-    if(u){
-      const m=MONS.at(u.mid-1);
-      box.append(el("b","",m.name),el("div","","Lv."+u.lv+" (+"+u.mix+")"),el("div","","戦力:"+fmt(monStat(u))),el("div","tag",m.pas));
-    }else box.append(el("div","","空き枠"));
-    ptGrid.append(box);
-  }
-  const eq=getEqRing();
-  c2.append(ptGrid,el("div","tag","装備指輪: "+(eq?ringTitle(eq):"なし")));
-  root.append(c2);
-
-  const c3=el("div","card col");
-  const lHdr=el("div","row");lHdr.style.justifyContent="space-between";
-  lHdr.append(el("b","","📜 戦闘・行動ログ"),btn("💾セーブ入出力","sm",()=>{ST.modal="save";render();}));
-  const lb=el("div","log-box");
-  S.logs.forEach(l=>lb.append(el("div","",l)));
-  c3.append(lHdr,lb);
-  root.append(c3);
-}
-
-function renderMon(root){
-  const c1=el("div","card col");
-  const top=el("div","row");top.style.justifyContent="space-between";
-  top.append(el("b","","👾 所持モンスター ("+S.bag.length+"体)"),btn("高額換金枠(A5~7)","g-btn sm",()=>{
-    let gain=0,cnt=0;
-    S.bag=S.bag.filter(u=>{
-      const m=MONS.at(u.mid-1);
-      if(!u.lock&&!S.pt.includes(u.uid)&&m.area>=5){gain+=AREAS.at(m.area-1).sell;cnt++;return false;}
-      return true;
-    });
-    S.g+=gain;addLog("高額枠"+cnt+"体売却！+"+fmt(gain)+"G");save();render();
-  }));
-  const bulk=el("div","grid2");
-  bulk.append(
-    btn("未ロック一括売却(A1~4)","sm",()=>{
-      let gain=0,cnt=0;
-      S.bag=S.bag.filter(u=>{
-        const m=MONS.at(u.mid-1);
-        if(!u.lock&&!S.pt.includes(u.uid)&&m.area<=4){gain+=10;cnt++;return false;}
-        return true;
-      });
-      S.g+=gain;addLog("通常枠"+cnt+"体売却！+"+fmt(gain)+"G");save();render();
-    }),
-    btn("同名一括配合(PT優先)","p-btn sm",()=>{
-      let cnt=0;
-      const targets=S.pt.map(id=>S.bag.find(x=>x.uid===id)).filter(Boolean);
-      targets.forEach(b=>{
-        const mats=S.bag.filter(u=>u.mid===b.mid&&u.uid!==b.uid&&!u.lock&&!S.pt.includes(u.uid)).map(u=>u.uid);
-        if(mats.length){cnt+=mats.length;mixMon(b.uid,mats);}
-      });
-      addLog("一括配合完了！素材"+cnt+"体合成");save();render();
-    })
-  );
-  c1.append(top,bulk);
-  root.append(c1);
-
-  S.bag.slice(0,60).forEach(u=>{
-    const m=MONS.at(u.mid-1);
-    const inPt=S.pt.includes(u.uid);
-    const row=el("div","card row");row.style.justifyContent="space-between";
-    const info=el("div","col");info.style.gap="2px";
-    info.append(el("b","",(u.lock?"🔒":"")+m.name+" [A"+m.area+"]"),el("span","","Lv."+u.lv+" 配合+"+u.mix+" 戦力:"+fmt(monStat(u))+" ("+m.pas+")"));
-    const btns=el("div","row");
-    btns.append(
-      btn(inPt?"外す":"編成",inPt?"r-btn sm":"b-btn sm",()=>{
-        if(inPt)S.pt=S.pt.filter(id=>id!==u.uid);
-        else if(S.pt.length<3)S.pt.push(u.uid);
-        save();render();
-      }),
-      btn(u.lock?"解除":"鍵","sm",()=>{u.lock=u.lock?0:1;save();render();}),
-      btn("配合","p-btn sm",()=>{
-        const mats=S.bag.filter(x=>x.mid===u.mid&&x.uid!==u.uid&&!x.lock&&!S.pt.includes(x.uid)).map(x=>x.uid);
-        if(mats.length){mixMon(u.uid,mats);save();render();}
-      })
-    );
-    row.append(info,btns);
-    root.append(row);
-  });
-}
-
 function renderRing(root){
   if(!ST.rSort)ST.rSort="new";
   const c1=el("div","card col");
-  c1.append(el("b","","💍 指輪ガチャ (現在"+S.rings.length+"個)"));
+  const topR=el("div","row");topR.style.justifyContent="space-between";
+  topR.append(el("b","","💍 指輪ガチャ (所持"+S.rings.length+"個)"),btn(S.autoDust?"自動変換:ON":"自動変換:OFF",S.autoDust?"g-btn sm":"sm",()=>{S.autoDust=S.autoDust?0:1;save();render();}));
+  const buyGacha=(costType,cost,wts,label)=>{
+    if(costType==="g"&&S.g<cost)return;
+    if(costType==="s"&&S.stone<cost)return;
+    if(costType==="g")S.g-=cost;else S.stone-=cost;
+    const r=rollRing(wts);
+    const rar=r.ops.at(0).r;
+    if(S.autoDust&&rar<=1){
+      const gain=rar===0?1:5;
+      S.stone+=gain;
+      addLog(label+": "+RARS.at(rar)+"自動変換→+"+gain+"🔮");
+    }else{
+      S.rings.push(r);
+      addLog(label+"獲得:"+ringTitle(r));
+    }
+    save();render();
+  };
   const gRow=el("div","grid3");
   gRow.append(
-    btn("通常(1000G)","sm",()=>{if(S.g>=1000){S.g-=1000;const r=rollRing(Array.of(50,30,10,9,1));S.rings.push(r);addLog("ガチャ獲得:"+ringTitle(r));save();render();}}),
-    btn("ハイ(5万G)","p-btn sm",()=>{if(S.g>=50000){S.g-=50000;const r=rollRing(Array.of(45,20,20,10,5));S.rings.push(r);addLog("ハイ獲得:"+ringTitle(r));save();render();}}),
-    btn("魔石(2000🔮)","b-btn sm",()=>{if(S.stone>=2000){S.stone-=2000;const r=rollRing(Array.of(0,0,0,20,80));S.rings.push(r);addLog("魔石獲得:"+ringTitle(r));save();render();}})
+    btn("通常(1000G)","sm",()=>buyGacha("g",1000,Array.of(50,30,10,9,1),"通常")),
+    btn("ハイ(5万G)","p-btn sm",()=>buyGacha("g",50000,Array.of(45,20,20,10,5),"ハイ")),
+    btn("魔石(2000🔮)","b-btn sm",()=>buyGacha("s",2000,Array.of(0,0,0,20,80),"魔石"))
   );
-  const fBtn=btn("🔥 選択した3個を融合 ("+ST.selRings.length+"/3)","g-btn",()=>{
-    if(ST.selRings.length===3){fuseRings(ST.selRings);save();render();}
-  });
+  const actRow=el("div","grid2");
+  actRow.append(
+    btn("🔥 選択3個を融合 ("+ST.selRings.length+"/3)","g-btn sm",()=>{
+      if(ST.selRings.length===3){fuseRings(ST.selRings);save();render();}
+    }),
+    btn("🔮 未ロックN/R一括分解","sm",()=>{
+      const targets=S.rings.filter(r=>!r.lock&&S.eqRing!==r.id&&r.ops.at(0).r<=1);
+      if(!targets.length)return;
+      ST.modal={type:"bulkDust",cnt:targets.length,gain:targets.reduce((a,r)=>a+(r.ops.at(0).r===0?1:5),0)};
+      render();
+    })
+  );
   const sRow=el("div","grid4");
   const sorts=Array.of(Array.of("custom","カスタム"),Array.of("op","OP数"),Array.of("new","新着"),Array.of("rar","ランク"));
   sorts.forEach(s=>{
     sRow.append(btn(s.at(1),ST.rSort===s.at(0)?"p-btn sm":"sm",()=>{ST.rSort=s.at(0);render();}));
   });
-  c1.append(gRow,fBtn,sRow);
+  c1.append(topR,el("div","eta-dash","※「自動変換:ON」でガチャ産N/Rを即魔石化"),gRow,actRow,sRow);
   root.append(c1);
 
   let list=S.rings.slice();
@@ -630,135 +529,323 @@ function renderRing(root){
     const isSel=ST.selRings.includes(r.id);
     const box=el("div","card col");
     const top=el("div","row");top.style.justifyContent="space-between";
-    top.append(el("b","r-"+RARS.at(r.ops.at(0).r),(isEq?"[装備中] ":"")+ringTitle(r)),el("span","tag","AI査定:"+fmt(appraiseRing(r))+"G"));
+    top.append(el("b","r-"+RARS.at(r.ops.at(0).r),(r.lock?"🔒":"")+(isEq?"[装備中] ":"")+ringTitle(r)),el("span","tag","査定:"+fmt(appraiseRing(r))+"G"));
     const opList=el("div","row");opList.style.flexWrap="wrap";
     r.ops.forEach(op=>{
       const tp=R_TYPES.find(t=>t.k===op.k);
-      const sp=el("span","tag r-"+RARS.at(op.r),RARS.at(op.r)+":"+tp.n+tp.vals.at(op.r)+tp.u+(op.disabled?"(重複無効)":""));
-      opList.append(sp);
+      opList.append(el("span","tag r-"+RARS.at(op.r),RARS.at(op.r)+":"+tp.n+tp.vals.at(op.r)+tp.u+(op.disabled?"(重複無効)":"")));
     });
-    const bRow=el("div","row");
+    const bRow=el("div","row");bRow.style.flexWrap="wrap";
     bRow.append(
       btn(isEq?"外す":"装備",isEq?"r-btn sm":"b-btn sm",()=>{S.eqRing=isEq?null:r.id;save();render();}),
-      btn(isSel?"選択解除":"融合選択",isSel?"p-btn sm":"sm",()=>{
-        if(isSel)ST.selRings=ST.selRings.filter(id=>id!==r.id);
-        else if(ST.selRings.length<3)ST.selRings.push(r.id);
-        render();
-      }),
-      btn("魔石分解","sm",()=>{
-        if(isEq)return;
-        const stVals=Array.of(1,5,30,150,600);
-        const gain=stVals.at(r.ops.at(0).r);
-        S.rings=S.rings.filter(x=>x.id!==r.id);S.stone+=gain;
-        addLog("指輪分解！+"+gain+"🔮");save();render();
-      })
+      btn(r.lock?"解除":"🔒鍵","sm",()=>{r.lock=r.lock?0:1;if(r.lock)ST.selRings=ST.selRings.filter(id=>id!==r.id);save();render();})
     );
+    if(!r.lock){
+      bRow.append(
+        btn(isSel?"選択解除":"融合選択",isSel?"p-btn sm":"sm",()=>{
+          if(isSel)ST.selRings=ST.selRings.filter(id=>id!==r.id);
+          else if(ST.selRings.length<3)ST.selRings.push(r.id);
+          render();
+        }),
+        btn("魔石分解","sm",()=>{
+          if(isEq)return;
+          const stVals=Array.of(1,5,30,150,600);
+          ST.modal={type:"dustRing",ring:r,gain:stVals.at(r.ops.at(0).r)};
+          render();
+        })
+      );
+    }
     if(ST.rSort==="custom"){
       bRow.append(
-        btn("↑","sm",()=>{
-          if(idx>0){const t=S.rings.at(idx-1);S.rings.splice(idx-1,2,r,t);save();render();}
-        }),
-        btn("↓","sm",()=>{
-          if(idx<S.rings.length-1){const t=S.rings.at(idx+1);S.rings.splice(idx,2,t,r);save();render();}
-        })
+        btn("↑","sm",()=>{if(idx>0){const t=S.rings.at(idx-1);S.rings.splice(idx-1,2,r,t);save();render();}}),
+        btn("↓","sm",()=>{if(idx<S.rings.length-1){const t=S.rings.at(idx+1);S.rings.splice(idx,2,t,r);save();render();}})
       );
     }
     box.append(top,opList,bRow);
     root.append(box);
   });
 }
-
-function renderShop(root){
-  const c1=el("div","card col");
-  c1.append(el("b","","🎁 ログインボーナス＆パス・永続バフ"));
-  const today=new Date().toDateString();
-  c1.append(btn(S.lastLog===today?"本日受取済":"📅 ログボ受取 (10~100💎)","p-btn",()=>{
-    if(S.lastLog===today)return;
-    S.lastLog=today;
-    let d=10+Math.floor(Math.random()*91);
-    if(S.pass.prm>Date.now())d=Math.floor(d*2);
-    else if(S.pass.std>Date.now())d=Math.floor(d*1.5);
-    S.dia+=d;addLog("ログボ受取！+"+d+"💎");save();render();
-  }));
-  const bGrid=el("div","grid3");
-  bGrid.append(
-    btn(S.buffs.t?"済:待機-10s":"待機-10秒(3000💎)","sm",()=>{if(!S.buffs.t&&S.dia>=3000){S.dia-=3000;S.buffs.t=1;save();render();}}),
-    btn(S.buffs.g?"済:G+10%":"G+10%(2000💎)","sm",()=>{if(!S.buffs.g&&S.dia>=2000){S.dia-=2000;S.buffs.g=1;save();render();}}),
-    btn(S.buffs.e?"済:EXP+10%":"EXP+10%(2000💎)","sm",()=>{if(!S.buffs.e&&S.dia>=2000){S.dia-=2000;S.buffs.e=1;save();render();}})
-  );
-  const pGrid=el("div","grid2");
-  pGrid.append(
-    btn("スタンダ30日(1万💎)","b-btn sm",()=>{if(S.dia>=10000){S.dia-=10000;S.pass.std=Date.now()+2592000000;addLog("スタンダパス購入！");save();render();}}),
-    btn("プレミア30日(2万💎)","p-btn sm",()=>{if(S.dia>=20000){S.dia-=20000;S.pass.prm=Date.now()+2592000000;addLog("プレミアパス購入！");save();render();}})
-  );
-  c1.append(bGrid,pGrid);
-  root.append(c1);
-
-  const c2=el("div","card col");
-  c2.append(el("b","","🎰 ダブルアップ賭博 (勝てば所持G2倍！)"));
-  const gRow=el("div","grid3");
-  const playGamble=(cost,rate)=>{
-    if(S.stone<cost||S.g<=0)return;
-    S.stone-=cost;
-    if(Math.random()<rate){S.g*=2;addLog("賭博勝利！所持Gが2倍("+fmt(S.g)+"G)に！");}
-    else{S.g=Math.floor(S.g/2);addLog("賭博敗北…所持G半減");}
-    save();render();
-  };
-  gRow.append(
-    btn("通常(50%)","sm",()=>playGamble(0,0.5)),
-    btn("20魔石(60%)","b-btn sm",()=>playGamble(20,0.6)),
-    btn("30魔石(70%)","p-btn sm",()=>playGamble(30,0.7))
-  );
-  c2.append(gRow);
-  root.append(c2);
-}
-
 function renderAi(root){
-  const c1=el("div","card col");
-  const top=el("div","row");top.style.justifyContent="space-between";
-  top.append(el("b","","💬 エタモン風AIチャット"),el("span","tag",ST.replyTo?"返信先:"+ST.replyTo.ai.name:"全体チャット"));
-  const cb=el("div","chat-box");
-  S.chats.forEach(c=>{
-    const m=el("div","chat-msg");
-    if(c.quote)m.append(el("div","chat-quote","↳ "+c.quote));
-    const head=el("div","row");head.style.justifyContent="space-between";
-    head.append(el("b","",c.ai.name+" ("+fmt(c.ai.fl)+"階)"),btn("返信","sm",()=>{ST.replyTo=c;render();}));
-    m.append(head,el("div","",c.txt));
-    cb.append(m);
+  if(!ST.req)ST.req={type:"ring",rar:-1,opCnt:1,area:0,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd")};
+  const topNav=el("div","card");topNav.style.padding="6px";
+  const tGrid=el("div","grid3");
+  Array.of(Array.of("mon","👾 モン市場"),Array.of("ring","💍 指輪市場"),Array.of("chat","💬 AIチャット")).forEach(t=>{
+    tGrid.append(btn(t.at(1),ST.mktTab===t.at(0)?"eta-btn sm":"sm",()=>{ST.mktTab=t.at(0);render();}));
   });
-  const inRow=el("div","row");
-  const inp=el("input","");inp.style.flex="1";inp.placeholder="雑談や「指輪買って」「モン売って」等...";
-  inRow.append(inp,btn("送信","p-btn sm",()=>{sendUserChat(inp.value);inp.value="";render();}));
-  c1.append(top,cb,inRow);
-  root.append(c1);
+  topNav.append(tGrid);
+  root.append(topNav);
 
-  const c2=el("div","card col");
-  const mTop=el("div","row");mTop.style.justifyContent="space-between";
-  mTop.append(el("b","","🏪 AIマーケット"),btn("更新","sm",()=>{genMarket();save();render();}));
-  c2.append(mTop);
-  S.mkt.forEach(it=>{
-    const r=el("div","row");r.style.justifyContent="space-between";r.style.borderBottom="1px solid var(--bdr)";r.style.padding="4px 0";
-    r.append(el("div","","["+it.ai.name+"] "+it.desc+(it.price?" ("+fmt(it.price)+"G)":"")));
-    if(it.type==="mon"){
-      r.append(btn("購入","g-btn sm",()=>{
-        if(S.g>=it.price){S.g-=it.price;addMon(it.mid);S.mkt=S.mkt.filter(x=>x.id!==it.id);addLog("AIから"+it.desc+"購入！");save();render();}
-      }));
-    }else if(it.type==="ring"){
-      r.append(btn("購入","b-btn sm",()=>{
-        if(S.g>=it.price){S.g-=it.price;S.rings.push(it.ring);S.mkt=S.mkt.filter(x=>x.id!==it.id);addLog("AIから"+it.desc+"購入！");save();render();}
-      }));
+  if(ST.mktTab==="chat"){
+    const c1=el("div","card col");
+    const top=el("div","row");top.style.justifyContent="space-between";
+    top.append(el("b","","💬 エタモン風AIチャット"),el("span","tag",ST.replyTo?"返信先:"+ST.replyTo.ai.name:"全体チャット"));
+    const cb=el("div","chat-box");
+    S.chats.forEach(c=>{
+      const m=el("div","chat-msg");
+      if(c.quote)m.append(el("div","chat-quote","↳ "+c.quote));
+      const head=el("div","row");head.style.justifyContent="space-between";
+      head.append(el("b","",c.ai.name+" ("+fmt(c.ai.fl)+"階)"),btn("返信","sm",()=>{ST.replyTo=c;render();}));
+      m.append(head,el("div","",c.txt));
+      cb.append(m);
+    });
+    const reqBox=el("div","eta-warn col");
+    reqBox.append(el("b","","📋 出品リクエスト作成（希望価格指定可）"));
+    const r1=el("div","grid2");
+    const sType=el("select","");
+    Array.of(Array.of("ring","💍 指輪"),Array.of("mon","👾 モンスター")).forEach(o=>{
+      const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.type===o.at(0))op.selected=true;sType.append(op);
+    });
+    sType.onchange=()=>{ST.req.type=sType.value;render();};
+    r1.append(sType);
+
+    if(ST.req.type==="ring"){
+      const sRar=el("select","");
+      Array.of(Array.of(-1,"レア:ランダム"),Array.of(0,"N"),Array.of(1,"R"),Array.of(2,"SR"),Array.of(3,"UR"),Array.of(4,"LEG")).forEach(o=>{
+        const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.rar===o.at(0))op.selected=true;sRar.append(op);
+      });
+      sRar.onchange=()=>{ST.req.rar=parseInt(sRar.value);render();};
+      r1.append(sRar);
+      const sCnt=el("select","");
+      Array.of(Array.of(0,"OP数:ランダム"),Array.of(1,"1 OP"),Array.of(2,"2 OP"),Array.of(3,"3 OP"),Array.of(4,"4 OP"),Array.of(5,"5 OP")).forEach(o=>{
+        const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.opCnt===o.at(0))op.selected=true;sCnt.append(op);
+      });
+      sCnt.onchange=()=>{ST.req.opCnt=parseInt(sCnt.value);render();};
+      reqBox.append(r1,sCnt);
+      const dispCnt=ST.req.opCnt===0?1:ST.req.opCnt;
+      const effGrid=el("div","grid2");
+      for(let i=0;i<dispCnt;i++){
+        const sEff=el("select","");
+        const rndOp=el("option","","枠"+(i+1)+":ランダム");rndOp.value="rnd";sEff.append(rndOp);
+        R_TYPES.forEach(t=>{
+          const op=el("option","","枠"+(i+1)+":"+t.n);op.value=t.k;if(ST.req.effs.at(i)===t.k)op.selected=true;sEff.append(op);
+        });
+        sEff.onchange=()=>{ST.req.effs.splice(i,1,sEff.value);};
+        effGrid.append(sEff);
+      }
+      reqBox.append(effGrid);
     }else{
-      r.append(btn("装備指輪を売る","p-btn sm",()=>{
-        const eq=getEqRing();if(!eq)return;
-        let val=appraiseRing(eq);
-        if(eq.ops.at(0).k===it.wantK)val=Math.floor(val*1.25);
-        S.g+=val;S.rings=S.rings.filter(x=>x.id!==eq.id);S.eqRing=null;
-        addLog(it.ai.name+"に指輪売却！+"+fmt(val)+"G");save();render();
-      }));
+      const sArea=el("select","");
+      Array.of(Array.of(0,"エリア:ランダム"),Array.of(1,"エリア1(草原)"),Array.of(2,"エリア2(古森)"),Array.of(3,"エリア3(砂漠)"),Array.of(4,"エリア4(霊峰)"),Array.of(5,"エリア5(竜巣)")).forEach(o=>{
+        const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.area===o.at(0))op.selected=true;sArea.append(op);
+      });
+      sArea.onchange=()=>{ST.req.area=parseInt(sArea.value);render();};
+      r1.append(sArea);
+      reqBox.append(r1);
     }
-    c2.append(r);
-  });
-  root.append(c2);
+    const pInp=el("input","");pInp.type="number";pInp.placeholder="提示額(G) ※空欄で相場おまかせ";pInp.value=ST.req.price||"";
+    pInp.oninput=()=>{ST.req.price=pInp.value;};
+    reqBox.append(pInp,btn("この条件で出品依頼を送る","eta-btn sm",()=>{
+      const offer=Math.max(0,parseInt(ST.req.price)||0);
+      const pTxt=offer>0?("【"+fmt(offer)+"Gで】"):"【相場で】";
+      let summary="";
+      if(ST.req.type==="ring"){
+        const rTxt=ST.req.rar===-1?"ランダム":RARS.at(ST.req.rar);
+        const cTxt=ST.req.opCnt===0?"ランダムOP":ST.req.opCnt+"OP";
+        const eTxt=ST.req.opCnt===0?"おまかせ":ST.req.effs.slice(0,ST.req.opCnt).map(k=>k==="rnd"?"ランダム":R_TYPES.find(t=>t.k===k).n).join("/");
+        summary="【指輪求む】"+rTxt+" / "+cTxt+" ("+eTxt+") "+pTxt+"売ってくれる人いませんか？";
+      }else{
+        const aTxt=ST.req.area===0?"ランダム":("エリア"+ST.req.area);
+        summary="【モン求む】"+aTxt+"のモンスター "+pTxt+"譲ってくれる人いませんか？";
+      }
+      sendUserChat(summary,1);render();
+    }));
+    const inRow=el("div","row");
+    const inp=el("input","");inp.style.flex="1";inp.placeholder="雑談メッセージを入力...";
+    inRow.append(inp,btn("送信","eta-btn sm",()=>{sendUserChat(inp.value,0);inp.value="";render();}));
+    c1.append(top,cb,reqBox,inRow);
+    root.append(c1);
+    return;
+  }
+
+  const logBar=btn("📜 売買ログ（タップで開閉 / "+S.mktLogs.length+"件）","sm",()=>{ST.showMktLog=ST.showMktLog?0:1;render();});
+  logBar.style.width="calc(100% - 16px)";logBar.style.margin="0 8px 6px";
+  root.append(logBar);
+  if(ST.showMktLog){
+    const lb=el("div","card log-box");
+    (S.mktLogs.length?S.mktLogs:Array.of("まだ売買履歴はありません")).forEach(l=>lb.append(el("div","",l)));
+    root.append(lb);
+  }
+  const sellCard=el("div","card col");
+  sellCard.append(el("b","","🏷 出品する（手数料0%・AIが自動購入）"));
+  if(ST.mktTab==="mon"){
+    const mSel=el("select","");
+    const opt0=el("option","","モンスターを選択する ⇕");opt0.value="";mSel.append(opt0);
+    S.bag.filter(u=>!u.lock&&!S.pt.includes(u.uid)&&MONS.at(u.mid-1).area<=5).slice(0,50).forEach(u=>{
+      const m=MONS.at(u.mid-1);
+      const op=el("option","",m.name+" Lv."+u.lv+"(+"+u.mix+") [A"+m.area+"]");op.value=String(u.uid);
+      if(String(ST.mySellId)===String(u.uid))op.selected=true;
+      mSel.append(op);
+    });
+    mSel.onchange=()=>{ST.mySellId=mSel.value;};
+    const pRow=el("div","row");
+    const pIn=el("input","");pIn.type="number";pIn.style.flex="1";pIn.placeholder="販売価格 (G)";pIn.value=ST.mySellPrice||"";
+    pIn.oninput=()=>{ST.mySellPrice=pIn.value;};
+    pRow.append(el("span","","販売価格:"),pIn,el("b","","G"));
+    sellCard.append(mSel,pRow,btn("出品する","eta-btn",()=>{
+      const u=S.bag.find(x=>String(x.uid)===String(ST.mySellId));
+      const pr=Math.max(100,parseInt(ST.mySellPrice)||0);
+      if(!u||!pr)return;
+      const m=MONS.at(u.mid-1);
+      S.bag=S.bag.filter(x=>x.uid!==u.uid);
+      S.mkt.unshift({id:Date.now()+Math.random(),type:"mon",ai:{name:"あなた(出品中)"},mid:u.mid,lv:u.lv,mix:u.mix,price:pr,desc:m.name,mine:1});
+      ST.mySellId="";ST.mySellPrice="";
+      addMktLog("【出品】"+m.name+" を "+fmt(pr)+"G で出品");save();render();
+    }));
+    root.append(sellCard);
+
+    const gBox=el("div","eta-gold-box col");
+    gBox.append(el("b","","💰 エリア5〜7モンスターをGに変える"),btn("未ロック高額枠を一括換金","eta-btn sm",()=>{
+      let gain=0,cnt=0;
+      S.bag=S.bag.filter(u=>{
+        const m=MONS.at(u.mid-1);
+        if(!u.lock&&!S.pt.includes(u.uid)&&m.area>=5){gain+=AREAS.at(m.area-1).sell;cnt++;return false;}
+        return true;
+      });
+      S.g+=gain;addLog("高額枠"+cnt+"体換金！+"+fmt(gain)+"G");save();render();
+    }));
+    root.append(gBox);
+  }else{
+    const rSel=el("select","");
+    const opt0=el("option","","指輪を選択する ⇕");opt0.value="";rSel.append(opt0);
+    S.rings.filter(r=>!r.lock&&S.eqRing!==r.id).forEach(r=>{
+      const op=el("option","",ringTitle(r)+" (査定:"+fmt(appraiseRing(r))+"G)");op.value=String(r.id);
+      if(String(ST.mySellId)===String(r.id))op.selected=true;
+      rSel.append(op);
+    });
+    rSel.onchange=()=>{ST.mySellId=rSel.value;};
+    const pRow=el("div","row");
+    const pIn=el("input","");pIn.type="number";pIn.style.flex="1";pIn.placeholder="販売価格 (G)";pIn.value=ST.mySellPrice||"";
+    pIn.oninput=()=>{ST.mySellPrice=pIn.value;};
+    pRow.append(el("span","","販売価格:"),pIn,el("b","","G"));
+    sellCard.append(rSel,pRow,btn("出品する","eta-btn",()=>{
+      const r=S.rings.find(x=>String(x.id)===String(ST.mySellId));
+      const pr=Math.max(100,parseInt(ST.mySellPrice)||0);
+      if(!r||!pr)return;
+      S.rings=S.rings.filter(x=>x.id!==r.id);
+      S.mkt.unshift({id:Date.now()+Math.random(),type:"ring",ai:{name:"あなた(出品中)"},ring:r,price:pr,desc:ringTitle(r),mine:1});
+      ST.mySellId="";ST.mySellPrice="";
+      addMktLog("【出品】"+ringTitle(r)+" を "+fmt(pr)+"G で出品");save();render();
+    }),el("div","eta-dash","※装備中・🔒ロック中の指輪は誤販売防止のため表示されません"));
+    root.append(sellCard);
+
+    const buyCard=el("div","eta-warn col");
+    const wantTp=R_TYPES.at(new Date().getHours()%R_TYPES.length);
+    buyCard.append(el("b","","💎 本日のAI買取強化："+wantTp.n+"系指輪 (+25%査定)"));
+    const bSel=el("select","");
+    const bOpt0=el("option","","売却する指輪を選択（装備中・鍵付き除外）");bOpt0.value="";bSel.append(bOpt0);
+    S.rings.filter(r=>!r.lock&&S.eqRing!==r.id).forEach(r=>{
+      let v=appraiseRing(r);if(r.ops.at(0).k===wantTp.k)v=Math.floor(v*1.25);
+      const op=el("option","",ringTitle(r)+" → "+fmt(v)+"G");op.value=String(r.id);
+      if(String(ST.sellRingId)===String(r.id))op.selected=true;
+      bSel.append(op);
+    });
+    bSel.onchange=()=>{ST.sellRingId=bSel.value;};
+    buyCard.append(bSel,btn("選択した指輪をAIに売却する","eta-btn sm",()=>{
+      const r=S.rings.find(x=>String(x.id)===String(ST.sellRingId));
+      if(!r)return;
+      let v=appraiseRing(r);if(r.ops.at(0).k===wantTp.k)v=Math.floor(v*1.25);
+      ST.modal={type:"sellRing",ring:r,gain:v};render();
+    }));
+    root.append(buyCard);
+  }
+
+  const listCard=el("div","card col");
+  const lHead=el("div","row");lHead.style.justifyContent="space-between";
+  lHead.append(el("b","","🏪 出品一覧（全"+S.mkt.length+"件常時稼働）"),btn("⟳ 更新","sm",()=>{genMarket();save();render();}));
+  listCard.append(lHead);
+
+  if(ST.mktTab==="ring"){
+    const rTabs=el("div","eta-tabs");
+    const tabDefs=Array.of(Array.of(-1,"すべて"),Array.of(0,"🟢 N"),Array.of(1,"🔵 R"),Array.of(2,"🟣 SR"),Array.of(3,"🔴 UR"),Array.of(4,"🟡 LEGEND"));
+    tabDefs.forEach(td=>{
+      rTabs.append(btn(td.at(1),ST.rFilter===td.at(0)?"act":"",()=>{ST.rFilter=td.at(0);render();}));
+    });
+    const fRow=el("div","grid2");
+    const sSort=el("select","");
+    Array.of(Array.of("priceAsc","価格の安い順"),Array.of("priceDesc","価格の高い順"),Array.of("new","新着順")).forEach(o=>{
+      const op=el("option","",o.at(1));op.value=o.at(0);if(ST.rSort===o.at(0))op.selected=true;sSort.append(op);
+    });
+    sSort.onchange=()=>{ST.rSort=sSort.value;render();};
+    fRow.append(btn(ST.rTimeOnly?"⚡タイムのみ:ON":"⚡タイムのみ:OFF",ST.rTimeOnly?"eta-btn sm":"sm",()=>{ST.rTimeOnly=ST.rTimeOnly?0:1;render();}),sSort);
+    listCard.append(rTabs,fRow);
+
+    let rList=S.mkt.filter(x=>x.type==="ring");
+    if(ST.rFilter>=0)rList=rList.filter(x=>x.ring.ops.at(0).r===ST.rFilter);
+    if(ST.rTimeOnly)rList=rList.filter(x=>x.ring.ops.some(op=>op.k==="time"));
+    if(ST.rSort==="priceAsc")rList.sort((a,b)=>a.price-b.price);
+    else if(ST.rSort==="priceDesc")rList.sort((a,b)=>b.price-a.price);
+
+    rList.slice(0,40).forEach(it=>{
+      const card=el("div","eta-card");
+      const top=el("div","eta-top");
+      const ico=el("div","eta-ico");
+      ico.append(el("div","eta-box","💍"),el("div","eta-seller",it.ai.name));
+      const body=el("div","col");body.style.flex="1";body.style.gap="3px";
+      const rar=it.ring.ops.at(0).r;
+      body.append(el("b","r-"+RARS.at(rar),RAR_DOTS.at(rar)+" "+ringTitle(it.ring)));
+      it.ring.ops.forEach(op=>{
+        const tp=R_TYPES.find(t=>t.k===op.k);
+        body.append(el("div","r-"+RARS.at(op.r),RARS.at(op.r)+":"+tp.n+tp.vals.at(op.r)+tp.u));
+      });
+      top.append(ico,body);
+      const foot=el("div","eta-foot");
+      foot.append(el("span","eta-price",it.price.toLocaleString()+"G"));
+      if(it.mine){
+        foot.append(btn("取消","r-btn sm",()=>{S.rings.push(it.ring);S.mkt=S.mkt.filter(x=>x.id!==it.id);save();render();}));
+      }else{
+        foot.append(btn("購入する","eta-btn sm",()=>{
+          if(S.g>=it.price){S.g-=it.price;S.rings.push(it.ring);S.mkt=S.mkt.filter(x=>x.id!==it.id);fillMarket();addLog("購入:"+ringTitle(it.ring));addMktLog("【購入】"+ringTitle(it.ring)+" ("+fmt(it.price)+"G)");save();render();}
+        }));
+      }
+      card.append(top,foot);listCard.append(card);
+    });
+  }else{
+    const mRow=el("div","grid3");
+    const sArea=el("select","");
+    Array.of(Array.of(0,"全エリア"),Array.of(1,"A1草原"),Array.of(2,"A2古森"),Array.of(3,"A3砂漠"),Array.of(4,"A4霊峰"),Array.of(5,"A5竜巣")).forEach(o=>{
+      const op=el("option","",o.at(1));op.value=o.at(0);if(ST.mAreaFilter===o.at(0))op.selected=true;sArea.append(op);
+    });
+    sArea.onchange=()=>{ST.mAreaFilter=parseInt(sArea.value);render();};
+    const sSort=el("select","");
+    Array.of(Array.of("priceAsc","安い順"),Array.of("priceDesc","高い順"),Array.of("new","新着順")).forEach(o=>{
+      const op=el("option","",o.at(1));op.value=o.at(0);if(ST.mSort===o.at(0))op.selected=true;sSort.append(op);
+    });
+    sSort.onchange=()=>{ST.mSort=sSort.value;render();};
+    mRow.append(sArea,btn(ST.mUnownedOnly?"図鑑未登録:ON":"図鑑未登録:OFF",ST.mUnownedOnly?"eta-btn sm":"sm",()=>{ST.mUnownedOnly=ST.mUnownedOnly?0:1;render();}),sSort);
+    listCard.append(mRow);
+
+    let mList=S.mkt.filter(x=>x.type==="mon");
+    if(ST.mAreaFilter>0)mList=mList.filter(x=>MONS.at(x.mid-1).area===ST.mAreaFilter);
+    if(ST.mUnownedOnly)mList=mList.filter(x=>!S.dex.includes(x.mid));
+    if(ST.mSort==="priceAsc")mList.sort((a,b)=>a.price-b.price);
+    else if(ST.mSort==="priceDesc")mList.sort((a,b)=>b.price-a.price);
+
+    mList.slice(0,40).forEach(it=>{
+      const m=MONS.at(it.mid-1);
+      const card=el("div","eta-card");
+      const top=el("div","eta-top");
+      const ico=el("div","eta-ico");
+      ico.append(el("div","eta-box",AREA_ICOS.at(m.area-1)),el("div","eta-seller",it.ai.name));
+      const body=el("div","col");body.style.flex="1";body.style.gap="4px";
+      const hRow=el("div","row");hRow.style.justifyContent="space-between";
+      hRow.append(el("b","",m.name+" Lv."+(it.lv||1)),el("span","tag","配合 "+(it.mix||0)+"回"));
+      const stGrid=el("div","grid3");
+      stGrid.append(el("span","","戦力:"+fmt((m.base+(it.mix||0))*(it.lv||1))),el("span","","エリア:"+m.area),el("span","",m.pas));
+      body.append(hRow,stGrid);
+      top.append(ico,body);
+      const foot=el("div","eta-foot");
+      foot.append(el("span","eta-price",it.price.toLocaleString()+"G"));
+      if(it.mine){
+        foot.append(btn("取消","r-btn sm",()=>{addMon(it.mid,it.lv,it.mix);S.mkt=S.mkt.filter(x=>x.id!==it.id);save();render();}));
+      }else{
+        foot.append(btn("購入する","eta-btn sm",()=>{
+          if(S.g>=it.price){S.g-=it.price;addMon(it.mid,it.lv,it.mix);S.mkt=S.mkt.filter(x=>x.id!==it.id);fillMarket();addLog("購入:"+m.name);addMktLog("【購入】"+m.name+" ("+fmt(it.price)+"G)");save();render();}
+        }));
+      }
+      card.append(top,foot);listCard.append(card);
+    });
+  }
+  root.append(listCard);
 }
 
 function renderRank(root){
@@ -777,14 +864,15 @@ function renderRank(root){
 function renderModal(root){
   const bg=el("div","modal-bg");
   const m=el("div","modal col");
-  if(ST.modal==="jump"){
+  const mType=typeof ST.modal==="string"?ST.modal:ST.modal.type;
+  if(mType==="jump"){
     m.append(el("b","","🪜 到達済み階層へ移動 (最大:"+S.maxFl+"階)"));
     const inp=el("input","");inp.type="number";inp.value=S.fl;
-    m.append(inp,btn("移動する","p-btn",()=>{
+    m.append(inp,btn("移動する","eta-btn",()=>{
       const v=Math.max(1,Math.min(S.maxFl,parseInt(inp.value)||1));
       S.fl=v;S.wins=0;ST.modal=null;save();render();
     }));
-  }else if(ST.modal==="dex"){
+  }else if(mType==="dex"){
     m.append(el("b","","📖 モンスター図鑑 ("+S.dexLoop+"周目: "+S.dex.length+"/50種)"));
     const g=el("div","grid3");
     MONS.forEach(mon=>{
@@ -792,11 +880,31 @@ function renderModal(root){
       g.append(el("span","tag",has?mon.name:"???"));
     });
     m.append(g);
-  }else if(ST.modal==="save"){
+  }else if(mType==="save"){
     m.append(el("b","","💾 セーブデータ書き出し/復元"));
     const ta=el("textarea","");ta.rows=5;ta.value=JSON.stringify(S);
     m.append(ta,btn("テキストから復元","r-btn",()=>{
       try{S=Object.assign(DEF_SAVE(),JSON.parse(ta.value));save();ST.modal=null;render();}catch(e){alert("データ形式エラー");}
+    }));
+  }else if(mType==="dustRing"){
+    const r=ST.modal.ring,gain=ST.modal.gain;
+    m.append(el("b","","🔮 指輪の魔石分解（最終確認）"),el("div","r-"+RARS.at(r.ops.at(0).r),ringTitle(r)));
+    r.ops.forEach(op=>{const tp=R_TYPES.find(t=>t.k===op.k);m.append(el("div","tag",RARS.at(op.r)+":"+tp.n+tp.vals.at(op.r)+tp.u));});
+    m.append(el("b","","獲得魔石：+"+gain+"🔮（元に戻せません）"),btn("分解する","r-btn",()=>{
+      S.rings=S.rings.filter(x=>x.id!==r.id);S.stone+=gain;ST.selRings=ST.selRings.filter(id=>id!==r.id);
+      addLog("指輪分解！+"+gain+"🔮");ST.modal=null;save();render();
+    }));
+  }else if(mType==="bulkDust"){
+    m.append(el("b","","🔮 未ロックN/R一括分解（最終確認）"),el("div","","対象："+ST.modal.cnt+"個（装備中・🔒鍵付きは除外）"),el("b","","獲得魔石：+"+ST.modal.gain+"🔮"),btn("一括分解する","r-btn",()=>{
+      S.rings=S.rings.filter(r=>r.lock||S.eqRing===r.id||r.ops.at(0).r>1);
+      S.stone+=ST.modal.gain;ST.selRings=Array.of();
+      addLog("N/R一括分解("+ST.modal.cnt+"個)！+"+ST.modal.gain+"🔮");ST.modal=null;save();render();
+    }));
+  }else if(mType==="sellRing"){
+    const r=ST.modal.ring,gain=ST.modal.gain;
+    m.append(el("b","","💎 AI買取売却（最終確認）"),el("div","r-"+RARS.at(r.ops.at(0).r),ringTitle(r)),el("b","","売却額：+"+fmt(gain)+"G"),btn("売却する","eta-btn",()=>{
+      S.g+=gain;S.rings=S.rings.filter(x=>x.id!==r.id);ST.sellRingId="";
+      addLog("AIに指輪売却！+"+fmt(gain)+"G");addMktLog("【買取売却】"+ringTitle(r)+" (+"+fmt(gain)+"G)");ST.modal=null;save();render();
     }));
   }
   m.append(btn("閉じる","sm",()=>{ST.modal=null;render();}));
