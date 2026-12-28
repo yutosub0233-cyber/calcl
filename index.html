@@ -771,7 +771,53 @@ function renderRing(root){
     root.append(box);
   });
 }
-function renderAi(root){
+function renderShop(root){
+  const c1=el("div","card col");
+  c1.append(el("b","","🎁 ログインボーナス＆パス・永続バフ"));
+  const today=new Date().toDateString();
+  c1.append(btn(S.lastLog===today?"本日受取済":"📅 ログボ受取 (10~100💎)","eta-btn",()=>{
+    if(S.lastLog===today)return;
+    S.lastLog=today;
+    let d=10+Math.floor(Math.random()*91);
+    if(S.pass.prm>Date.now())d=Math.floor(d*2);
+    else if(S.pass.std>Date.now())d=Math.floor(d*1.5);
+    S.dia+=d;addLog("ログボ受取！+"+d+"💎");save();render();
+  }));
+  const bGrid=el("div","grid3");
+  bGrid.append(
+    btn(S.buffs.t?"済:待機-10s":"待機-10秒(3000💎)","sm",()=>{if(!S.buffs.t&&S.dia>=3000){S.dia-=3000;S.buffs.t=1;save();render();}}),
+    btn(S.buffs.g?"済:G+10%":"G+10%(2000💎)","sm",()=>{if(!S.buffs.g&&S.dia>=2000){S.dia-=2000;S.buffs.g=1;save();render();}}),
+    btn(S.buffs.e?"済:EXP+10%":"EXP+10%(2000💎)","sm",()=>{if(!S.buffs.e&&S.dia>=2000){S.dia-=2000;S.buffs.e=1;save();render();}})
+  );
+  const pGrid=el("div","grid2");
+  pGrid.append(
+    btn("スタンダ30日(1万💎)","b-btn sm",()=>{if(S.dia>=10000){S.dia-=10000;S.pass.std=Date.now()+2592000000;addLog("スタンダパス購入！");save();render();}}),
+    btn("プレミア30日(2万💎)","eta-btn sm",()=>{if(S.dia>=20000){S.dia-=20000;S.pass.prm=Date.now()+2592000000;addLog("プレミアパス購入！");save();render();}})
+  );
+  c1.append(bGrid,pGrid);
+  root.append(c1);
+
+  const c2=el("div","card col");
+  c2.append(el("b","","🎰 ダブルアップ賭博 (勝てば所持G2倍！)"));
+  const gRow=el("div","grid3");
+  const playGamble=(cost,rate)=>{
+    if(S.stone<cost||S.g<=0)return;
+    S.stone-=cost;
+    if(Math.random()<rate){S.g*=2;addLog("賭博勝利！所持Gが2倍("+fmt(S.g)+"G)に！");}
+    else{S.g=Math.floor(S.g/2);addLog("賭博敗北…所持G半減");}
+    save();render();
+  };
+  gRow.append(
+    btn("通常(50%)","sm",()=>playGamble(0,0.5)),
+    btn("20魔石(60%)","b-btn sm",()=>playGamble(20,0.6)),
+    btn("30魔石(70%)","eta-btn sm",()=>playGamble(30,0.7))
+  );
+  c2.append(gRow);
+  root.append(c2);
+}
+
+
+  function renderAi(root){
   if(!ST.req)ST.req={type:"ring",rar:-1,opCnt:1,area:0,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd")};
   const topNav=el("div","card");topNav.style.padding="6px";
   const tGrid=el("div","grid3");
