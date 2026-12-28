@@ -63,7 +63,11 @@ button:active{background:var(--btn2);transform:scale(0.98)}
 <body>
 <div id="root"></div>
 <script>
-  window.onerror=(m,u,l)=>alert("エラー "+l+"行目: "+m);
+window.onerror=(m,u,l)=>alert("エラー "+l+"行目: "+m);
+</script>
+<script>
+
+
 const AREAS=Array.of(
 {id:1,name:"1:始まりの草原",min:1,max:100,sMin:10,sMax:30,cap:0.1,sell:10,aiBuy:1,mons:"スライム,コボルト,大ネズミ,緑蛇,野犬,森ゴブリン,羽虫,泥人形,草精霊,角ウサギ"},
 {id:2,name:"2:迷いの古森",min:101,max:500,sMin:50,sMax:150,cap:0.05,sell:10,aiBuy:1,mons:"大蜘蛛,人食い花,木霊,狼男,毒蛙,影猫,岩トカゲ,森トロール,妖精騎士,古樹の番人"},
