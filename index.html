@@ -472,6 +472,206 @@ function sendUserChat(txt,isReq){
     save();render();
   },400);
 }
+  function el(tag,cls,txt){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(txt!==undefined)e.textContent=txt;
+  return e;
+}
+function btn(txt,cls,fn){
+  const b=el("button",cls,txt);
+  b.onclick=fn;return b;
+}
+function render(){
+  const root=document.getElementById("root");
+  root.innerHTML="";
+  if(ST.stealth){renderStealth(root);return;}
+
+  const hdr=el("div","hdr");
+  const rb=el("div","res-bar");
+  rb.append(
+    el("span","badge","💰"+fmt(S.g)+"G"),
+    el("span","badge","💎"+fmt(S.dia)),
+    el("span","badge","🔮"+fmt(S.stone)),
+    el("span","badge","🏰"+fmt(S.fl)+"階"+(S.g5On?" [G5倍!]":""))
+  );
+  const emg=btn("非常","r-btn sm",()=>{ST.stealth=1;render();});
+  hdr.append(rb,emg);
+  root.append(hdr);
+
+  if(S.tab==="b")renderBattle(root);
+  else if(S.tab==="m")renderMon(root);
+  else if(S.tab==="r")renderRing(root);
+  else if(S.tab==="s")renderShop(root);
+  else if(S.tab==="a")renderAi(root);
+  else if(S.tab==="k")renderRank(root);
+
+  const nav=el("div","nav");
+  const tabs=Array.of(Array.of("b","⚔️冒険"),Array.of("m","👾育成"),Array.of("r","💍指輪"),Array.of("s","🏪店/賭"),Array.of("a","💬AI市場"),Array.of("k","🏆順位"));
+  tabs.forEach(t=>{
+    const b=btn(t.at(1),S.tab===t.at(0)?"act":"",()=>{S.tab=t.at(0);render();});
+    nav.append(b);
+  });
+  root.append(nav);
+  if(ST.modal)renderModal(root);
+}
+
+function renderStealth(root){
+  const c1=el("div","card");
+  const disp=el("div","calc-disp");
+  disp.append(el("div","calc-expr",ST.cExpr||"DEG"),el("div","calc-val",ST.cVal));
+  c1.append(disp);
+  const keys=Array.of(
+    "sin","cos","tan","log","√",
+    "(",")","^","π","Ran#",
+    "7","8","9","DEL","AC",
+    "4","5","6","×","÷",
+    "1","2","3","+","-",
+    "0",".","%","Ans","="
+  );
+  const g=el("div","");
+  g.style.display="grid";g.style.gridTemplateColumns="repeat(5,1fr)";g.style.gap="4px";
+  keys.forEach(k=>{
+    let cls="c-key";
+    if(Array.of("sin","cos","tan","log","√","(",")","^","π","Ran#","%","Ans").includes(k))cls+=" c-fn";
+    else if(Array.of("×","÷","+","-").includes(k))cls+=" c-op";
+    else if(k==="=")cls+=" c-eq";
+    else if(k==="AC"||k==="DEL")cls+=" r-btn";
+    g.append(btn(k,cls,()=>calcKey(k)));
+  });
+  c1.append(g);
+  root.append(c1);
+
+  const c2=el("div","card col");
+  const mm=String(Math.floor(ST.tSec/60)).padStart(2,"0"),ss=String(ST.tSec%60).padStart(2,"0");
+  const tRow=el("div","row");
+  tRow.style.justifyContent="space-between";
+  tRow.append(el("b","","⏱ 学習タイマー ("+(ST.tMode==="pomo"?"集中25m":ST.tMode==="brk"?"休憩5m":"SW")+")"),el("b","",mm+":"+ss));
+  const bRow=el("div","grid4");
+  bRow.append(
+    btn(ST.tRun?"停止":"開始","p-btn sm",()=>{ST.tRun=ST.tRun?0:1;render();}),
+    btn("25分","sm",()=>{ST.tMode="pomo";ST.tSec=1500;ST.tRun=0;render();}),
+    btn("休憩5分","sm",()=>{ST.tMode="brk";ST.tSec=300;ST.tRun=0;render();}),
+    btn("SW","sm",()=>{ST.tMode="sw";ST.tSec=0;ST.tRun=0;render();})
+  );
+  const memo=el("textarea","");
+  memo.rows=4;memo.value=S.notes;
+  memo.oninput=()=>{S.notes=memo.value;save();};
+  c2.append(tRow,bRow,el("b","","📝 暗記・学習メモ"),memo);
+  root.append(c2);
+}
+function renderBattle(root){
+  const area=getArea(S.fl);
+  const wMax=getWaitSec();
+  const c1=el("div","card col");
+  const top=el("div","row");top.style.justifyContent="space-between";
+  top.append(el("b","",area.name+" ("+S.fl+"階)"),el("span","tag","連勝:"+S.wins+(S.wins>=10?" 突破率:"+Math.round((1-Math.pow(0.5,S.wins-9))*100)+"%":"")));
+  const barWrap=el("div","");barWrap.style.background="#e0d3bc";barWrap.style.height="12px";barWrap.style.borderRadius="6px";barWrap.style.overflow="hidden";
+  const bar=el("div","");bar.style.background="var(--acc)";bar.style.height="100%";
+  const pct=Math.min(100,Math.max(0,((wMax-ST.cd)/wMax)*100));
+  bar.style.width=pct+"%";
+  barWrap.append(bar);
+  const stRow=el("div","row");stRow.style.justifyContent="space-between";
+  stRow.append(el("span","","次戦まで: "+ST.cd.toFixed(1)+"秒 / "+wMax+"秒"),btn("即戦闘(10G)","sm",()=>{if(S.g>=10){S.g-=10;ST.cd=0.1;}}));
+  const actRow=el("div","grid3");
+  const boostLeft=Math.max(0,Math.ceil((S.boostEnd-Date.now())/60000));
+  actRow.append(
+    btn(boostLeft>0?"加速中("+boostLeft+"m)":"⚡速度2倍(100💎)","p-btn sm",()=>{
+      if(S.dia>=100){S.dia-=100;S.boostEnd=Math.max(Date.now(),S.boostEnd)+1800000;addLog("30分ブースト発動！");save();render();}
+    }),
+    btn("🪜階層移動","sm",()=>{ST.modal="jump";render();}),
+    btn("📖図鑑("+S.dex.length+"/50・"+S.dexLoop+"周)","sm",()=>{ST.modal="dex";render();})
+  );
+  c1.append(top,barWrap,stRow,actRow);
+  root.append(c1);
+
+  const c2=el("div","card col");
+  c2.append(el("b","","⚔️ 出撃パーティ (最大3体)"));
+  const ptGrid=el("div","grid3");
+  for(let i=0;i<3;i++){
+    const uid=S.pt.at(i);
+    const u=S.bag.find(x=>x.uid===uid);
+    const box=el("div","card");box.style.margin="0";box.style.padding="6px";box.style.textAlign="center";
+    if(u){
+      const m=MONS.at(u.mid-1);
+      box.append(el("b","",m.name),el("div","","Lv."+u.lv+" (+"+u.mix+")"),el("div","","戦力:"+fmt(monStat(u))),el("div","tag",m.pas));
+    }else box.append(el("div","","空き枠"));
+    ptGrid.append(box);
+  }
+  const eq=getEqRing();
+  c2.append(ptGrid,el("div","tag","装備指輪: "+(eq?ringTitle(eq):"なし")));
+  root.append(c2);
+
+  const c3=el("div","card col");
+  const lHdr=el("div","row");lHdr.style.justifyContent="space-between";
+  lHdr.append(el("b","","📜 戦闘・行動ログ"),btn("💾セーブ入出力","sm",()=>{ST.modal="save";render();}));
+  const lb=el("div","log-box");
+  S.logs.forEach(l=>lb.append(el("div","",l)));
+  c3.append(lHdr,lb);
+  root.append(c3);
+}
+
+function renderMon(root){
+  const c1=el("div","card col");
+  const top=el("div","row");top.style.justifyContent="space-between";
+  top.append(el("b","","👾 所持モンスター ("+S.bag.length+"体)"),btn("高額換金枠(A5~7)","g-btn sm",()=>{
+    let gain=0,cnt=0;
+    S.bag=S.bag.filter(u=>{
+      const m=MONS.at(u.mid-1);
+      if(!u.lock&&!S.pt.includes(u.uid)&&m.area>=5){gain+=AREAS.at(m.area-1).sell;cnt++;return false;}
+      return true;
+    });
+    S.g+=gain;addLog("高額枠"+cnt+"体売却！+"+fmt(gain)+"G");save();render();
+  }));
+  const bulk=el("div","grid2");
+  bulk.append(
+    btn("未ロック一括売却(A1~4)","sm",()=>{
+      let gain=0,cnt=0;
+      S.bag=S.bag.filter(u=>{
+        const m=MONS.at(u.mid-1);
+        if(!u.lock&&!S.pt.includes(u.uid)&&m.area<=4){gain+=10;cnt++;return false;}
+        return true;
+      });
+      S.g+=gain;addLog("通常枠"+cnt+"体売却！+"+fmt(gain)+"G");save();render();
+    }),
+    btn("同名一括配合(PT優先)","p-btn sm",()=>{
+      let cnt=0;
+      const targets=S.pt.map(id=>S.bag.find(x=>x.uid===id)).filter(Boolean);
+      targets.forEach(b=>{
+        const mats=S.bag.filter(u=>u.mid===b.mid&&u.uid!==b.uid&&!u.lock&&!S.pt.includes(u.uid)).map(u=>u.uid);
+        if(mats.length){cnt+=mats.length;mixMon(b.uid,mats);}
+      });
+      addLog("一括配合完了！素材"+cnt+"体合成");save();render();
+    })
+  );
+  c1.append(top,bulk);
+  root.append(c1);
+
+  S.bag.slice(0,60).forEach(u=>{
+    const m=MONS.at(u.mid-1);
+    const inPt=S.pt.includes(u.uid);
+    const row=el("div","card row");row.style.justifyContent="space-between";
+    const info=el("div","col");info.style.gap="2px";
+    info.append(el("b","",(u.lock?"🔒":"")+m.name+" [A"+m.area+"]"),el("span","","Lv."+u.lv+" 配合+"+u.mix+" 戦力:"+fmt(monStat(u))+" ("+m.pas+")"));
+    const btns=el("div","row");
+    btns.append(
+      btn(inPt?"外す":"編成",inPt?"r-btn sm":"b-btn sm",()=>{
+        if(inPt)S.pt=S.pt.filter(id=>id!==u.uid);
+        else if(S.pt.length<3)S.pt.push(u.uid);
+        save();render();
+      }),
+      btn(u.lock?"解除":"鍵","sm",()=>{u.lock=u.lock?0:1;save();render();}),
+      btn("配合","p-btn sm",()=>{
+        const mats=S.bag.filter(x=>x.mid===u.mid&&x.uid!==u.uid&&!x.lock&&!S.pt.includes(x.uid)).map(x=>x.uid);
+        if(mats.length){mixMon(u.uid,mats);save();render();}
+      })
+    );
+    row.append(info,btns);
+    root.append(row);
+  });
+}
+
+
 function renderRing(root){
   if(!ST.rSort)ST.rSort="new";
   const c1=el("div","card col");
