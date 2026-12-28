@@ -412,13 +412,13 @@ function reqDeal(ai){
   const q=ST.req;
   const offer=Math.max(0,parseInt(q.price)||0);
   if(q.type==="ring"){
-    const rar=q.rar===-1?Math.floor(Math.random()*5):q.rar;
     const cnt=q.opCnt===0?(1+Math.floor(Math.random()*5)):q.opCnt;
     const ops=new Array();
     for(let i=0;i<cnt;i++){
       const selK=q.effs.at(i);
+      const selR=q.rars.at(i);
       const k=(!selK||selK==="rnd")?R_TYPES.at(Math.floor(Math.random()*R_TYPES.length)).k:selK;
-      const rOp=i===0?rar:(q.rar===-1?Math.floor(Math.random()*5):rar);
+      const rOp=(selR===undefined||selR===-1)?Math.floor(Math.random()*5):selR;
       ops.push({k,r:rOp});
     }
     const ring={id:Date.now()+Math.random(),ops,lock:0};
@@ -442,6 +442,7 @@ function reqDeal(ai){
     return "ちょうど余ってた！今市場に "+m.name+"(エリア"+areaId+" / "+fmt(pr)+"G) で出しといたよ！";
   }
 }
+
 function sendUserChat(txt,isReq){
   if(!txt.trim())return;
   const q=ST.replyTo?ST.replyTo.ai.name+": "+ST.replyTo.txt:null;
@@ -816,9 +817,9 @@ function renderShop(root){
   root.append(c2);
 }
 
-
-  function renderAi(root){
-  if(!ST.req)ST.req={type:"ring",rar:-1,opCnt:1,area:0,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd")};
+function renderAi(root){
+  if(!ST.req)ST.req={type:"ring",opCnt:1,area:0,price:"",effs:Array.of("rnd","rnd","rnd","rnd","rnd"),rars:Array.of(-1,-1,-1,-1,-1)};
+  if(!ST.req.rars)ST.req.rars=Array.of(-1,-1,-1,-1,-1);
   const topNav=el("div","card");topNav.style.padding="6px";
   const tGrid=el("div","grid3");
   Array.of(Array.of("mon","👾 モン市場"),Array.of("ring","💍 指輪市場"),Array.of("chat","💬 AIチャット")).forEach(t=>{
@@ -841,7 +842,7 @@ function renderShop(root){
       cb.append(m);
     });
     const reqBox=el("div","eta-warn col");
-    reqBox.append(el("b","","📋 出品リクエスト作成（希望価格指定可）"));
+    reqBox.append(el("b","","📋 出品リクエスト作成（OP別レア・効果・価格指定）"));
     const r1=el("div","grid2");
     const sType=el("select","");
     Array.of(Array.of("ring","💍 指輪"),Array.of("mon","👾 モンスター")).forEach(o=>{
@@ -851,30 +852,32 @@ function renderShop(root){
     r1.append(sType);
 
     if(ST.req.type==="ring"){
-      const sRar=el("select","");
-      Array.of(Array.of(-1,"レア:ランダム"),Array.of(0,"N"),Array.of(1,"R"),Array.of(2,"SR"),Array.of(3,"UR"),Array.of(4,"LEG")).forEach(o=>{
-        const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.rar===o.at(0))op.selected=true;sRar.append(op);
-      });
-      sRar.onchange=()=>{ST.req.rar=parseInt(sRar.value);render();};
-      r1.append(sRar);
       const sCnt=el("select","");
       Array.of(Array.of(0,"OP数:ランダム"),Array.of(1,"1 OP"),Array.of(2,"2 OP"),Array.of(3,"3 OP"),Array.of(4,"4 OP"),Array.of(5,"5 OP")).forEach(o=>{
         const op=el("option","",o.at(1));op.value=o.at(0);if(ST.req.opCnt===o.at(0))op.selected=true;sCnt.append(op);
       });
       sCnt.onchange=()=>{ST.req.opCnt=parseInt(sCnt.value);render();};
-      reqBox.append(r1,sCnt);
+      r1.append(sCnt);
+      reqBox.append(r1);
+
       const dispCnt=ST.req.opCnt===0?1:ST.req.opCnt;
-      const effGrid=el("div","grid2");
+      const rOpts=Array.of(Array.of(-1,"レア:ランダム"),Array.of(0,"N"),Array.of(1,"R"),Array.of(2,"SR"),Array.of(3,"UR"),Array.of(4,"LEG"));
       for(let i=0;i<dispCnt;i++){
+        const opRow=el("div","grid2");
+        const sRar=el("select","");
+        rOpts.forEach(o=>{
+          const op=el("option","","枠"+(i+1)+":"+o.at(1));op.value=o.at(0);if(ST.req.rars.at(i)===o.at(0))op.selected=true;sRar.append(op);
+        });
+        sRar.onchange=()=>{ST.req.rars.splice(i,1,parseInt(sRar.value));};
         const sEff=el("select","");
-        const rndOp=el("option","","枠"+(i+1)+":ランダム");rndOp.value="rnd";sEff.append(rndOp);
+        const rndOp=el("option","","効果:ランダム");rndOp.value="rnd";sEff.append(rndOp);
         R_TYPES.forEach(t=>{
-          const op=el("option","","枠"+(i+1)+":"+t.n);op.value=t.k;if(ST.req.effs.at(i)===t.k)op.selected=true;sEff.append(op);
+          const op=el("option","","効果:"+t.n);op.value=t.k;if(ST.req.effs.at(i)===t.k)op.selected=true;sEff.append(op);
         });
         sEff.onchange=()=>{ST.req.effs.splice(i,1,sEff.value);};
-        effGrid.append(sEff);
+        opRow.append(sRar,sEff);
+        reqBox.append(opRow);
       }
-      reqBox.append(effGrid);
     }else{
       const sArea=el("select","");
       Array.of(Array.of(0,"エリア:ランダム"),Array.of(1,"エリア1(草原)"),Array.of(2,"エリア2(古森)"),Array.of(3,"エリア3(砂漠)"),Array.of(4,"エリア4(霊峰)"),Array.of(5,"エリア5(竜巣)")).forEach(o=>{
@@ -891,10 +894,15 @@ function renderShop(root){
       const pTxt=offer>0?("【"+fmt(offer)+"Gで】"):"【相場で】";
       let summary="";
       if(ST.req.type==="ring"){
-        const rTxt=ST.req.rar===-1?"ランダム":RARS.at(ST.req.rar);
         const cTxt=ST.req.opCnt===0?"ランダムOP":ST.req.opCnt+"OP";
-        const eTxt=ST.req.opCnt===0?"おまかせ":ST.req.effs.slice(0,ST.req.opCnt).map(k=>k==="rnd"?"ランダム":R_TYPES.find(t=>t.k===k).n).join("/");
-        summary="【指輪求む】"+rTxt+" / "+cTxt+" ("+eTxt+") "+pTxt+"売ってくれる人いませんか？";
+        const dispN=ST.req.opCnt===0?1:ST.req.opCnt;
+        const eList=new Array();
+        for(let i=0;i<dispN;i++){
+          const rk=ST.req.rars.at(i);
+          const ek=ST.req.effs.at(i);
+          eList.push((rk===-1?"?":RARS.at(rk))+(ek==="rnd"?"ランダム":R_TYPES.find(t=>t.k===ek).n));
+        }
+        summary="【指輪求む】"+cTxt+" ("+eList.join(" / ")+") "+pTxt+"売ってくれる人いませんか？";
       }else{
         const aTxt=ST.req.area===0?"ランダム":("エリア"+ST.req.area);
         summary="【モン求む】"+aTxt+"のモンスター "+pTxt+"譲ってくれる人いませんか？";
