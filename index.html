@@ -116,7 +116,8 @@ const DEF_SAVE=()=>({
 });
 
 let S=DEF_SAVE();
-let ST={stealth:1,cExpr:"",cVal:"0",cAns:0,cHist:"",tMode:"pomo",tSec:1500,tRun:0,cd:60,replyTo:null,modal:null,selRings:Array.of(),mktTab:"mon",rFilter:-1,rTimeOnly:0,rSort:"priceAsc",mAreaFilter:0,mUnownedOnly:0,mSort:"priceAsc",showMktLog:0,sellRingId:"",mySellType:"mon",mySellId:"",function save(){try{localStorage.setItem("eta_calcl_v1",JSON.stringify(S));}catch(e){}}
+let ST={stealth:1,cExpr:"",cVal:"0",cAns:0,cHist:"",tMode:"pomo",tSec:1500,tRun:0,cd:60,replyTo:null,modal:null,selRings:Array.of(),mktTab:"mon",rFilter:-1,rTimeOnly:0,rSort:"priceAsc",mAreaFilter:0,mUnownedOnly:0,mSort:"priceAsc",showMktLog:0,sellRingId:"",mySellType:"mon",mySellId:"",mySellPrice:""};
+function save(){try{localStorage.setItem("eta_calcl_v1",JSON.stringify(S));}catch(e){}}
 function load(){
   try{
     const d=localStorage.getItem("eta_calcl_v1");
