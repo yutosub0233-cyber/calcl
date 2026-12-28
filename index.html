@@ -600,6 +600,7 @@ function renderMon(root){
 }
 
 function renderRing(root){
+  if(!ST.rSort)ST.rSort="new";
   const c1=el("div","card col");
   c1.append(el("b","","💍 指輪ガチャ (現在"+S.rings.length+"個)"));
   const gRow=el("div","grid3");
@@ -611,10 +612,20 @@ function renderRing(root){
   const fBtn=btn("🔥 選択した3個を融合 ("+ST.selRings.length+"/3)","g-btn",()=>{
     if(ST.selRings.length===3){fuseRings(ST.selRings);save();render();}
   });
-  c1.append(gRow,fBtn);
+  const sRow=el("div","grid4");
+  const sorts=Array.of(Array.of("custom","カスタム"),Array.of("op","OP数"),Array.of("new","新着"),Array.of("rar","ランク"));
+  sorts.forEach(s=>{
+    sRow.append(btn(s.at(1),ST.rSort===s.at(0)?"p-btn sm":"sm",()=>{ST.rSort=s.at(0);render();}));
+  });
+  c1.append(gRow,fBtn,sRow);
   root.append(c1);
 
-  S.rings.forEach(r=>{
+  let list=S.rings.slice();
+  if(ST.rSort==="new")list.reverse();
+  else if(ST.rSort==="op")list.sort((a,b)=>b.ops.length-a.ops.length||b.ops.at(0).r-a.ops.at(0).r);
+  else if(ST.rSort==="rar")list.sort((a,b)=>b.ops.at(0).r-a.ops.at(0).r||b.ops.length-a.ops.length);
+
+  list.forEach((r,idx)=>{
     const isEq=S.eqRing===r.id;
     const isSel=ST.selRings.includes(r.id);
     const box=el("div","card col");
@@ -642,10 +653,21 @@ function renderRing(root){
         addLog("指輪分解！+"+gain+"🔮");save();render();
       })
     );
+    if(ST.rSort==="custom"){
+      bRow.append(
+        btn("↑","sm",()=>{
+          if(idx>0){const t=S.rings.at(idx-1);S.rings.splice(idx-1,2,r,t);save();render();}
+        }),
+        btn("↓","sm",()=>{
+          if(idx<S.rings.length-1){const t=S.rings.at(idx+1);S.rings.splice(idx,2,t,r);save();render();}
+        })
+      );
+    }
     box.append(top,opList,bRow);
     root.append(box);
   });
 }
+
 function renderShop(root){
   const c1=el("div","card col");
   c1.append(el("b","","🎁 ログインボーナス＆パス・永続バフ"));
